@@ -92,7 +92,10 @@ vim.o.spelllang = 'en_ca'
 vim.o.autoread = true
 
 -- Diff
-vim.opt.diffopt = vim.tbl_filter(function(o)
+-- Work on the raw string: diffopt:get() returns a list on older nvim but a
+-- key/value map on 0.13+, so filtering its result breaks across versions.
+local diffopt = vim.tbl_filter(function(o)
   return not vim.startswith(o, 'linematch:')
-end, vim.opt.diffopt:get())
-vim.opt.diffopt:append('linematch:60') -- Better diffs with linematch algorithm
+end, vim.split(vim.o.diffopt, ',', { trimempty = true }))
+table.insert(diffopt, 'linematch:60') -- Better diffs with linematch algorithm
+vim.o.diffopt = table.concat(diffopt, ',')
