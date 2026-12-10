@@ -34,11 +34,20 @@ local ensure_installed = {
   'xml', -- phpunit.xml
 }
 
--- Installing a parser compiles it with the tree-sitter CLI. A host without it
--- (a remote-ssh session on a server) skips installs and runs with the parsers
--- it already has plus Nvim's bundled ones, instead of erroring per language.
+-- Installing a parser compiles it with the tree-sitter CLI. A host where that
+-- can't run (a remote-ssh session on a server: not installed, or a prebuilt
+-- binary needing a newer glibc than the server has) skips installs and runs
+-- with the parsers it already has plus Nvim's bundled ones, instead of
+-- erroring per language. Being on $PATH isn't enough, so run it once.
+local buildable ---@type boolean?
 local function can_build()
-  return vim.fn.executable("tree-sitter") == 1
+  if buildable == nil then
+    local ok, res = pcall(function()
+      return vim.system({ "tree-sitter", "--version" }):wait(3000)
+    end)
+    buildable = ok and res.code == 0
+  end
+  return buildable
 end
 
 local function has_query(lang, name)
