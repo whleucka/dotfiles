@@ -34,6 +34,13 @@ local ensure_installed = {
   'xml', -- phpunit.xml
 }
 
+-- Installing a parser compiles it with the tree-sitter CLI. A host without it
+-- (a remote-ssh session on a server) skips installs and runs with the parsers
+-- it already has plus Nvim's bundled ones, instead of erroring per language.
+local function can_build()
+  return vim.fn.executable("tree-sitter") == 1
+end
+
 local function has_query(lang, name)
   return #vim.treesitter.query.get_files(lang, name) > 0
 end
@@ -79,7 +86,7 @@ local attempted = {}
 
 local function on_filetype(buf, filetype)
   local lang = vim.treesitter.language.get_lang(filetype)
-  if not lang or attach(buf, lang) or attempted[lang] then
+  if not lang or attach(buf, lang) or attempted[lang] or not can_build() then
     return
   end
   attempted[lang] = true
@@ -101,7 +108,9 @@ end
 
 function M.setup()
   -- Async, and a no-op for parsers already installed.
-  require("nvim-treesitter").install(ensure_installed)
+  if can_build() then
+    require("nvim-treesitter").install(ensure_installed)
+  end
 
   vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("treesitter-attach", { clear = true }),
