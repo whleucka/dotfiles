@@ -46,9 +46,24 @@ function M.resize(key, amount)
   vim.cmd((horizontal and "vertical " or "") .. "resize " .. (grow and "+" or "-") .. amount)
 end
 
+-- A remote-ssh session (`:connect ssh://…`) runs this config on the server,
+-- where the script is absent, so at the nvim edge there is nothing to hand back
+-- to. Its UI is still the local kitty window, though, which keeps the opt-in
+-- the local nvim set before connecting: the script would go on injecting into
+-- the remote nvim and super+hjkl would dead-end at its edge. So the remote
+-- clears the opt-in when its UI attaches, and the window counts as a plain one:
+-- super+hjkl moves between kitty splits and Hyprland windows, and the remote's
+-- own splits are <C-w>hjkl. NVIM_APPNAME, not v:startreason, which a remote
+-- :restart changes to "restart".
+local remote = vim.env.NVIM_APPNAME == "nvim-remote"
+
 -- OSC 1337 SetUserVar; kitty wants the value base64-encoded ("MQ==" is "1").
 local function set_optin(on)
-  if not vim.env.KITTY_WINDOW_ID or vim.fn.executable(hypr_nav) == 0 then return end
+  if remote then
+    on = false
+  elseif not vim.env.KITTY_WINDOW_ID or vim.fn.executable(hypr_nav) == 0 then
+    return
+  end
   local seq = "\027]1337;SetUserVar=hashiru_nav=" .. (on and "MQ==" or "") .. "\007"
   if vim.api.nvim_ui_send then
     vim.api.nvim_ui_send(seq)
@@ -59,7 +74,9 @@ end
 
 function M.setup()
   local group = vim.api.nvim_create_augroup("hashiru_nav", { clear = true })
-  vim.api.nvim_create_autocmd({ "VimEnter", "VimResume" }, {
+  -- UIEnter: a server (remote-ssh, --listen) starts before its UI attaches, and
+  -- the escape sequence only reaches a terminal through an attached UI.
+  vim.api.nvim_create_autocmd({ "VimEnter", "VimResume", "UIEnter" }, {
     group = group, callback = function() set_optin(true) end,
   })
   vim.api.nvim_create_autocmd({ "VimLeavePre", "VimSuspend" }, {
