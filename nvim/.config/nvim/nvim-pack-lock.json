@@ -13,7 +13,7 @@
       "src": "https://github.com/saghen/blink.lib"
     },
     "conform.nvim": {
-      "rev": "a4938f667f36de219b97becb363c6d2296150ef2",
+      "rev": "d016443b1275c990cb7b278777e1129ee403191f",
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "dashboard-nvim": {
@@ -73,7 +73,7 @@
       "src": "https://github.com/nvim-mini/mini.tabline"
     },
     "neogit": {
-      "rev": "0c367e58fd263505b97659343bbaa66abc0e6515",
+      "rev": "d2e984a303db33cf8575201b6a96e29bf757bbcf",
       "src": "https://github.com/NeogitOrg/neogit"
     },
     "nui-components.nvim": {
@@ -85,7 +85,7 @@
       "src": "https://github.com/MunifTanjim/nui.nvim"
     },
     "nvim-dap": {
-      "rev": "cfa2d58f4537aca6ca83e2de1a0d9f1491121264",
+      "rev": "844fb68fb8716fb85e68e133668f4f195ac7aa5f",
       "src": "https://github.com/mfussenegger/nvim-dap"
     },
     "nvim-dap-go": {
@@ -93,15 +93,15 @@
       "src": "https://github.com/leoluz/nvim-dap-go"
     },
     "nvim-dap-view": {
-      "rev": "f06c8715ea112bd4ae0f3514fecfac8702072e28",
+      "rev": "d5ba32a83475da3be4d99654f6149903ade0ddcf",
       "src": "https://github.com/igorlfs/nvim-dap-view"
     },
     "nvim-lint": {
-      "rev": "6bf29b9dbdad60b38b489b23309c22ba6d4c915a",
+      "rev": "232133d6aac0863e839abd81260c37da4c03f051",
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-treesitter": {
-      "rev": "a7250f678e38943f12cd72c6d962ad564626c0aa",
+      "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -122,7 +122,7 @@
       "src": "https://github.com/akinsho/toggleterm.nvim"
     },
     "tokyonight.nvim": {
-      "rev": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
+      "rev": "d22bc9dfa46761758f9e6a92cec6b490a78f49f8",
       "src": "https://github.com/folke/tokyonight.nvim"
     },
     "vim-repeat": {
