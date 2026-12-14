@@ -128,11 +128,9 @@ return {
         key = "p",
       },
       {
-        desc = "Config",
+        desc = "Connect",
         group = "Label",
-        action = function()
-          MiniPick.builtin.files(nil, { source = { cwd = vim.fn.stdpath("config") } })
-        end,
+        action = ":connect",
         key = "c",
       },
       {
