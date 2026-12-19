@@ -1,5 +1,7 @@
 # Delegation policy
 
+**If you are a subagent, ignore this policy and do the task yourself.**
+
 Spend expensive reasoning only where it pays off. Before doing work yourself, decide whether a cheaper subagent should do it.
 
 - **Searching / understanding code** (where is X, how does Y flow, what calls Z): use `explore`. Run several in parallel for independent questions. Don't read large swaths of the codebase yourself.
