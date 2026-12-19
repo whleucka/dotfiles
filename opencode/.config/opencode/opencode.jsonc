@@ -1,0 +1,62 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Everyday main agent. Escalate per session for big work:
+  //   /models (or F2) -> claude-agent/opus, ctrl+t to cycle low/medium/high/xhigh/max
+  "model": "claude-agent/sonnet",
+
+  // Delegation policy the main agent follows (kept separate from AGENTS.md)
+  "instructions": ["~/.config/opencode/delegation.md"],
+
+  "agents": {
+    // Built-in read-only search agent -> cheap, fast, big context, off your Claude quota
+    "explore": {
+      "model": "google/gemini-3.8-flash#low"
+    },
+
+    // Built-in general-purpose worker for delegated multi-step tasks
+    "general": {
+      "model": "claude-agent/sonnet#medium"
+    },
+
+    // Small, well-specified mechanical changes
+    "quick": {
+      "description": "Small, fully-specified mechanical edits: renames, boilerplate, simple tests, config tweaks, formatting. Give it exact files and instructions. Not for design decisions or debugging.",
+      "mode": "subagent",
+      "model": "claude-agent/haiku#low",
+      "steps": 25
+    },
+
+    // Main reviewer: read-only, can inspect git and nothing else in the shell
+    "reviewer": {
+      "description": "Reviews a completed change for correctness, regressions, edge cases and security. Read-only. Use after any non-trivial change.",
+      "mode": "subagent",
+      "model": "claude-agent/sonnet#high",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "git diff*", "effect": "allow" },
+        { "action": "shell", "resource": "git log*", "effect": "allow" },
+        { "action": "shell", "resource": "git show*", "effect": "allow" },
+        { "action": "shell", "resource": "git status*", "effect": "allow" }
+      ],
+      "system": "You are a code reviewer. Inspect the change (git diff/show) and the surrounding code. Report findings in severity order (critical, major, minor, nit) with file:line references and a concrete fix for each. Say plainly if you find nothing significant. Never modify files."
+    },
+
+    // Independent second opinion from a different vendor, for big or risky changes only
+    "reviewer-gemini": {
+      "description": "Independent second-opinion review from a different model family. Read-only. Use only for large, risky, or architectural changes (auth, data migrations, concurrency, public APIs).",
+      "mode": "subagent",
+      "model": "google/gemini-pro-latest#high",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "git diff*", "effect": "allow" },
+        { "action": "shell", "resource": "git log*", "effect": "allow" },
+        { "action": "shell", "resource": "git show*", "effect": "allow" },
+        { "action": "shell", "resource": "git status*", "effect": "allow" }
+      ],
+      "system": "You are an independent code reviewer giving a second opinion. Inspect the change (git diff/show) and the surrounding code. Report findings in severity order (critical, major, minor, nit) with file:line references and a concrete fix for each. Say plainly if you find nothing significant. Never modify files."
+    }
+  }
+}

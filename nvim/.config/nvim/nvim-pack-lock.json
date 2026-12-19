@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "LuaSnip": {
+      "rev": "0abc8f390b278c3b4aabc4c004ac8a088b65cf24",
+      "src": "https://github.com/L3MON4D3/LuaSnip"
+    },
     "baleia.nvim": {
       "rev": "14c279cc7241d97585f8000dfd7dcdbca9fb4458",
       "src": "https://github.com/m00qek/baleia.nvim"
@@ -124,6 +128,10 @@
     "tokyonight.nvim": {
       "rev": "d22bc9dfa46761758f9e6a92cec6b490a78f49f8",
       "src": "https://github.com/folke/tokyonight.nvim"
+    },
+    "treesitter-modules.nvim": {
+      "rev": "029af916ca137eee680bf58b5bb64f6e69ab6cca",
+      "src": "https://github.com/MeanderingProgrammer/treesitter-modules.nvim"
     },
     "vim-repeat": {
       "rev": "65846025c15494983dafe5e3b46c8f88ab2e9635",
