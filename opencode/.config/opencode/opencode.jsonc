@@ -9,9 +9,10 @@
   "instructions": ["~/.config/opencode/delegation.md"],
 
   "agents": {
-    // Built-in read-only search agent -> cheap and fast; search needs little reasoning
+    // Built-in read-only search agent -> sonnet so cross-file tracing isn't shallow;
+    // low effort because the work is mostly tool calls, not deliberation
     "explore": {
-      "model": "claude-agent/haiku#low"
+      "model": "claude-agent/sonnet#low"
     },
 
     // Built-in general-purpose worker for delegated multi-step tasks
