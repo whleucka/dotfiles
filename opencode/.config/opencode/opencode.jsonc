@@ -9,9 +9,9 @@
   "instructions": ["~/.config/opencode/delegation.md"],
 
   "agents": {
-    // Built-in read-only search agent -> cheap, fast, big context, off your Claude quota
+    // Built-in read-only search agent -> cheap and fast; search needs little reasoning
     "explore": {
-      "model": "google/gemini-3.8-flash#low"
+      "model": "claude-agent/haiku#low"
     },
 
     // Built-in general-purpose worker for delegated multi-step tasks
@@ -47,11 +47,11 @@
       "system": "You are a code reviewer. Inspect the change (git diff/show) and the surrounding code. Report findings in severity order (critical, major, minor, nit) with file:line references and a concrete fix for each. Say plainly if you find nothing significant. Never modify files."
     },
 
-    // Independent second opinion from a different vendor, for big or risky changes only
-    "reviewer-gemini": {
-      "description": "Independent second-opinion review from a different model family. Read-only. Use only for large, risky, or architectural changes (auth, data migrations, concurrency, public APIs).",
+    // Deeper second-opinion review from a stronger model, for big or risky changes only
+    "reviewer-opus": {
+      "description": "Deeper second-opinion review from a stronger model. Read-only. Use only for large, risky, or architectural changes (auth, data migrations, concurrency, public APIs).",
       "mode": "subagent",
-      "model": "google/gemini-pro-latest#high",
+      "model": "claude-agent/opus#high",
       "permissions": [
         { "action": "*", "resource": "*", "effect": "deny" },
         { "action": "read", "resource": "*", "effect": "allow" },
