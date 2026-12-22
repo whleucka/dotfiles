@@ -67,5 +67,8 @@
       ],
       "system": "You are an independent code reviewer giving a second opinion. Inspect the change (git diff/show) and the surrounding code. Report findings in severity order (critical, major, minor, nit) with file:line references and a concrete fix for each. Say plainly if you find nothing significant. Never modify files."
     }
-  }
+  },
+  "plugins": [
+    "@scotteza/opencode-spoken-replies"
+  ]
 }
