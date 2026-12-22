@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start Claude Code as Neo, with the Nebuchadnezzar crew (~/.claude/agents).
 # The policy is appended so Claude Code's own system prompt stays in place.
-# Later flags win, so `neo --model opus --effort high` escalates one session.
+# Later flags win, so `neb --model opus --effort high` escalates one session.
 exec claude --model sonnet --effort medium \
   --append-system-prompt-file "$HOME/.claude/neo.md" "$@"
