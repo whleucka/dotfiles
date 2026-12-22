@@ -2,7 +2,7 @@
 name: merovingian
 description: Root-cause analysis of stubborn bugs and performance problems. Use when the cause is unclear after a first look. Diagnoses only; does not fix.
 tools: Read, Grep, Glob, Bash
-model: sonnet
+model: opus
 effort: high
 color: pink
 ---

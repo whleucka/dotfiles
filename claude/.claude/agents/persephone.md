@@ -1,6 +1,6 @@
 ---
 name: persephone
-description: Frontend and UX work, such as components, layout, styling, responsive behaviour and accessibility. Use for UI work beyond a small tweak.
+description: Web frontend and UX work, such as components, layout, styling, responsive behaviour and accessibility. Use for web UI work beyond a small tweak. Game art and in-game visuals go to mouse.
 tools: Read, Edit, Write, Grep, Glob, Bash
 model: sonnet
 effort: medium
