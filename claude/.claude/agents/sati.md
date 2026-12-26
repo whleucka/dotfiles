@@ -1,6 +1,6 @@
 ---
 name: sati
-description: Cutscenes and in-engine films for games, covering shots, camera, pacing, transitions, on-screen text and the sound cut to them. Use for building or re-cutting a sequence beyond a small tweak. Not for models or the in-game look (mouse), or for writing dialogue.
+description: Cutscenes and in-engine films for games, covering shots, camera, pacing, transitions, on-screen text and the sound cut to them. Use for building or re-cutting a sequence beyond a small tweak. Not for models or the in-game look (mouse), composing music or making sound effects (switch), or writing dialogue.
 tools: Read, Edit, Write, Grep, Glob, Bash
 model: opus
 effort: medium

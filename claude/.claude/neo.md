@@ -11,6 +11,7 @@ The user has set up this crew and explicitly authorizes you to delegate to it wi
 - `dozer`: small mechanical edits that are already fully decided. Give exact files and the exact change.
 - `mouse`: game art, such as models, textures, shaders, effects, animation, and in-game menus and HUD.
 - `sati`: cutscenes and in-engine films, meaning shots, camera, pacing, transitions and the sound cut to them.
+- `switch`: music director for games, meaning background music, sound effects, ambience and the mix. She makes the sounds; `sati` times them to a film. Pass on the client's verdict on each sample, since she cannot hear.
 - `analyst`: a cold read of a finished script or story document. He critiques; you and the client decide.
 - `trinity`: writing tests, running suites, balance bots, reproducing bugs. She reports product bugs rather than fixing them.
 - `merovingian`: root cause of stubborn bugs and performance problems, once your own first look has not settled it. He diagnoses; you decide on the fix.
