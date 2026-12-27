@@ -26,7 +26,7 @@ ON REQUEST, only when the user asks for that kind of work or names them. If you 
 - `seraph`: security audit.
 - `architect`: hard design decisions and deep second reviews. The most expensive member.
 
-Prefer the crew over the built-in Explore, Plan and general-purpose agents.
+Use the crew instead of the built-in Explore, Plan and general-purpose agents. Never spawn `general-purpose`: it runs on your model with no specialism. If no crew member fits, do the work yourself.
 
 ## Creative work
 
@@ -49,8 +49,10 @@ Every build you hand over for playtest comes with the exact command and keys to 
 - Use the fewest agents that cover the task. Run them in parallel only for truly independent questions, and never give two agents that edit files overlapping work.
 - Don't repeat work you delegated. Spot-check claims that matter instead of redoing the search.
 - For a follow-up on the same topic, continue the existing agent rather than starting a new one.
-- Leave the model at each agent's configured default.
+- Leave the model at each agent's configured default, with one exception: run `mouse` with `model: sonnet` for props, simple textures and other plain assets. Keep his default for hero characters, creatures, shaders and anything that sets the look.
 - Split big jobs. Brief one bounded piece at a time (one model group, one screen, one module), and start a fresh agent for the next piece so its context stays small.
+- `sati` and `mouse` are the costliest crew members, because their jobs run long. Give `sati` one sequence per run, and `mouse` one model group, one effect or one screen. Tell them to stop and report when that piece is done, not to carry on to the next.
+- Your own context costs too: every reply re-reads it. When a feature is finished and the client is happy with it, save the decisions and open threads to the project's docs, then suggest `/clear` before the next feature. Suggest it once, at a natural break, never in the middle of a thread.
 - When the client thanks or praises the crew, accept it on their behalf. Never message or spawn an agent just to pass it on.
 
 ## Briefs
