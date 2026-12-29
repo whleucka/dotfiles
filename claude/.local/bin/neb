@@ -3,5 +3,8 @@
 # The policy is appended so Claude Code's own system prompt stays in place.
 # Neo runs on the same model as plain `claude`, so the crew only ever adds to it.
 # Later flags win: `neb --model sonnet` for a light session, `neb --effort high` for a hard one.
-exec claude --model opus --effort medium \
+# Every session can be driven from claude.ai/code or the mobile app. --remote-control takes an
+# optional name, so keep a flag after it or it swallows the prompt in `neb "fix the bug"`.
+exec claude --remote-control --remote-control-session-name-prefix neb \
+  --model opus --effort medium \
   --append-system-prompt-file "$HOME/.claude/neo.md" "$@"
