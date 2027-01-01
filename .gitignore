@@ -1,2 +1,6 @@
 .nvim-session.vim
 tmux/.config/tmux/plugins/
+
+# Keys must never end up here: only this one file of ~/.gnupg is tracked.
+gnupg/.gnupg/*
+!gnupg/.gnupg/gpg-agent.conf
